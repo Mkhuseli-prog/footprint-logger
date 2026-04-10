@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Footprint Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Dashboard</h1>
+            <button id="logout-btn" style="background:#e74c3c">Logout</button>
+        </header>
+        <form id="activity-form">
+            <input type="text" id="name" placeholder="Activity" required>
+            <input type="number" id="co2" placeholder="kg CO2" required>
+            <select id="cat"><option value="transport">Transport</option><option value="food">Food</option></select>
+            <button type="submit">Log</button>
+        </form>
+        <div class="chart-container"><canvas id="myChart"></canvas></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

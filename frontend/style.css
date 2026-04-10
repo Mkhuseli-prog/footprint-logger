@@ -1,0 +1,10 @@
+body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; color: #333; }
+.container { max-width: 500px; margin: 50px auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+header { text-align: center; margin-bottom: 20px; }
+form { display: flex; flex-direction: column; gap: 15px; }
+input, select, button { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+button { background: #2ecc71; color: white; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+button:hover { background: #27ae60; }
+.toggle-text { text-align: center; margin-top: 15px; font-size: 0.9rem; }
+#toggle-link { color: #2ecc71; text-decoration: none; font-weight: bold; }
+.chart-container { margin-top: 30px; height: 250px; }
