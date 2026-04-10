@@ -6,6 +6,10 @@ const authBtn = document.getElementById('auth-btn');
 
 let isLogin = true;
 
+// This is your specific backend URL for the Skills Network environment
+const BASE_URL =
+  "https://mkhuselinnyam-5500.theianext-1-labs-prod-misc-tools-us-east-0.proxy.cognitiveclass.ai";
+
 toggleLink.addEventListener('click', (e) => {
     e.preventDefault();
     isLogin = !isLogin;
@@ -26,20 +30,28 @@ authForm.addEventListener('submit', async (e) => {
     const body = isLogin ? { email, password } : { username, email, password };
 
     try {
-        const res = await fetch(`http://localhost:5000${endpoint}`, {
+        const res = await fetch(`${BASE_URL}${endpoint}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body)
         });
+        
         const data = await res.json();
+        
         if (res.ok) {
             if (isLogin) {
+                // Store the token so we can use it in script.js later
                 localStorage.setItem('token', data.token);
                 window.location.href = 'index.html';
             } else {
                 alert("Success! Now Login.");
                 location.reload();
             }
-        } else { alert(data.msg); }
-    } catch (err) { alert("Server Down"); }
+        } else { 
+            alert(data.msg || "An error occurred"); 
+        }
+    } catch (err) { 
+        console.error("Fetch error:", err);
+        alert("Server Down: Make sure you ran 'node server.js' in the backend folder."); 
+    }
 });

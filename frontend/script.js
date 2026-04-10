@@ -1,8 +1,12 @@
 let myChart;
-const token = localStorage.getItem('token');
+//const token = localStorage.getItem('token');
+
+// Cloud Proxy URL for your backend
+const BASE_URL =
+  "https://mkhuselinnyam-5500.theianext-1-labs-prod-misc-tools-us-east-0.proxy.cognitiveclass.ai";
 
 // Redirect if not logged in
-if (!token) window.location.href = 'auth.html';
+//if (!token) window.location.href = 'auth.html';
 
 const activityForm = document.getElementById('activity-form');
 const logList = document.getElementById('log-list');
@@ -45,7 +49,7 @@ function updateChart(totals) {
 // --- 2. Data Fetching ---
 async function fetchActivities() {
     try {
-        const res = await fetch('http://localhost:5000/api/activities', {
+        const res = await fetch(`${BASE_URL}/api/activities`, {
             headers: { 'x-auth-token': token }
         });
         const activities = await res.json();
@@ -79,12 +83,12 @@ activityForm.addEventListener('submit', async (e) => {
     
     const newActivity = {
         name: document.getElementById('name').value,
-        co2: parseFloat(document.getElementById('co2').value), // Ensure it's a number
+        co2: parseFloat(document.getElementById('co2').value),
         category: document.getElementById('cat').value
     };
 
     try {
-        const res = await fetch('http://localhost:5000/api/activities', {
+        const res = await fetch(`${BASE_URL}/api/activities`, {
             method: 'POST',
             headers: { 
                 'Content-Type': 'application/json',
